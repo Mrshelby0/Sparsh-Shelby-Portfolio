@@ -154,7 +154,7 @@ export default function About() {
       name: "Neo4j Graph Data Science Certification",
       issuer: "Neo4j",
       date: "2024-10-01",
-      value: "Certified",
+      value: "Certified_Neo4j",
       image: Neo4jGDSImg,
       link: "https://graphacademy.neo4j.com/c/df3c47c0-c871-4cc1-9c05-99b0c311dd12/",
       description:
