@@ -10,6 +10,28 @@ import { useMemo, useState, useEffect, useRef } from "react";
 export default function Projects() {
   const projects = [
     {
+      title:" NGO Website",
+      period: "Mar 2025 – Apr 2025",
+      summary:
+        "Developed a responsive website for a non-profit organization using React and Tailwind CSS. Features include event management, donation integration, and volunteer sign-up forms.",
+      tags: ["React", "TailwindCSS", "Non-Profit", "Web Development"],
+      href: "https://mrshelby0.github.io/Pawzz/",
+      featured: true,
+    },
+
+    
+    {
+      title: "ANIME AVENUE",
+      period : "Mar 2025 – Apr 2025",
+      summary:
+      "Anime Avenue is a fully responsive e-commerce website designed for anime enthusiasts to explore and purchase anime-themed merchandise such as katanas, keychains, action figures, posters, and collectibles. The platform delivers a seamless shopping experience through a modern interface, smooth navigation, and a visually engaging layout inspired by Japanese design aesthetics.",
+      tags: ["React", "E-commerce", "TailwindCSS", "Frontend"],
+      href: "https://mrshelby0.github.io/anime-aveniue/",
+      featured: true,
+    },
+
+    
+    {
       title: "Video Parser",
       period: "Feb 2025",
       summary:
