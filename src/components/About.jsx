@@ -17,15 +17,29 @@ export default function About() {
   const [entered, setEntered] = useState(false);
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el) return;
+    // Immediate visibility on small screens (mobile) for reliability
+    const isSmallScreen = typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches;
+    if (isSmallScreen) {
+      setEntered(true);
+      return;
+    }
+    if (!el) {
+      setEntered(true);
+      return;
+    }
+    const fallbackId = setTimeout(() => setEntered(true), 800);
     const obs = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         setEntered(true);
+        clearTimeout(fallbackId);
         obs.disconnect();
       }
-    }, { threshold: 0.2, rootMargin: '0px 0px -10% 0px' });
+    }, { threshold: 0, rootMargin: '0px' });
     obs.observe(el);
-    return () => obs.disconnect();
+    return () => {
+      clearTimeout(fallbackId);
+      obs.disconnect();
+    };
   }, []);
   const [selectedCert, setSelectedCert] = useState(null);
 

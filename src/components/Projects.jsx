@@ -101,15 +101,32 @@ export default function Projects() {
   const [entered, setEntered] = useState(false);
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el) return;
+    // Immediate visibility on small screens (mobile) for reliability
+    const isSmallScreen = typeof window !== 'undefined' && window.matchMedia('(max-width: 768px)').matches;
+    if (isSmallScreen) {
+      setEntered(true);
+      return;
+    }
+    if (!el) {
+      // If ref isn't available, ensure content isn't hidden
+      setEntered(true);
+      return;
+    }
+    // Fallback: make section visible after a short delay in case
+    // IntersectionObserver doesn't fire on some mobile browsers.
+    const fallbackId = setTimeout(() => setEntered(true), 800);
     const obs = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         setEntered(true);
+        clearTimeout(fallbackId);
         obs.disconnect();
       }
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.2 });
+    }, { rootMargin: '0px', threshold: 0 });
     obs.observe(el);
-    return () => obs.disconnect();
+    return () => {
+      clearTimeout(fallbackId);
+      obs.disconnect();
+    };
   }, []);
 
   const visible = projects.filter((p) => active === "All" || p.tags.includes(active));
