@@ -222,7 +222,8 @@ export default function Contact() {
         {/* Bottom CTA */}
         <div className={`mt-12 flex flex-wrap items-center justify-center gap-4 transition-all duration-700 ease-out ${entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`} style={{ transitionDelay: '260ms' }}>
           <a
-            href="/resume.pdf"
+            href={(import.meta.env.BASE_URL?.endsWith('/') ? import.meta.env.BASE_URL : (import.meta.env.BASE_URL || '/') + '/') + 'SparshResume.pdf'}
+            download
             className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
           >
             Download Full Resume

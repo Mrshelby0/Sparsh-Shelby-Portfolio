@@ -135,7 +135,8 @@ export default function Hero({
               {ctas.secondary.label}
             </a>
             <a
-              href="src/assets/Sparsh_Sharma_Resume.pdf"
+              href={(import.meta.env.BASE_URL?.endsWith('/') ? import.meta.env.BASE_URL : (import.meta.env.BASE_URL || '/') + '/') + 'SparshResume.pdf'}
+              download
               className="inline-flex items-center gap-2 rounded-full border border-fuchsia-500/30 bg-fuchsia-500/10 px-6 py-3 text-sm font-semibold text-fuchsia-200 hover:bg-fuchsia-500/15"
             >
               Download Resume
