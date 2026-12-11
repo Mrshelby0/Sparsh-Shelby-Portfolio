@@ -4,12 +4,14 @@
   - Social icons, quick nav, contact details
 */
 
+import { EMAIL, LINKS, RESUME_URL } from "../lib/site";
+
 export default function Footer() {
   const year = new Date().getFullYear();
   const socials = [
-    { label: "GitHub", href: "https://github.com/Mrshelby0", icon: GitHubIcon },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/sparsh-sharma-2805bb291/", icon: LinkedInIcon },
-    { label: "HackerRank", href: "https://www.hackerrank.com/profile/sparshsharma1409", icon: LeetCodeIcon },
+    { label: "GitHub", href: LINKS.github, icon: GitHubIcon },
+    { label: "LinkedIn", href: LINKS.linkedin, icon: LinkedInIcon },
+    { label: "HackerRank", href: LINKS.hackerrank, icon: HackerRankIcon },
   ];
   const links = [
     { id: "home", label: "Home" },
@@ -72,11 +74,11 @@ export default function Footer() {
           <div>
             <div className="text-xs uppercase tracking-wide text-slate-400">Contact</div>
             <ul className="mt-3 space-y-2 text-sm text-slate-300">
-              <li className="flex items-center gap-2"><MailIcon className="h-4 w-4" /> sparshsharma1409@gmail.com</li>
-              <li className="flex items-center gap-2"><PhoneIcon className="h-4 w-4" /> +91 81306 47877</li>
+              <li><a href={`mailto:${EMAIL}`} className="flex items-center gap-2 hover:text-white"><MailIcon className="h-4 w-4" /> {EMAIL}</a></li>
+              <li><a href="tel:+918130647877" className="flex items-center gap-2 hover:text-white"><PhoneIcon className="h-4 w-4" /> +91 81306 47877</a></li>
             </ul>
             <div className="mt-4 flex items-center gap-3">
-              <a href={(import.meta.env.BASE_URL?.endsWith('/') ? import.meta.env.BASE_URL : (import.meta.env.BASE_URL || '/') + '/') + 'SparshResume.pdf'} download className="inline-flex items-center gap-2 rounded-full border border-fuchsia-400/30 bg-fuchsia-500/10 px-4 py-2 text-xs font-semibold text-fuchsia-200 hover:bg-fuchsia-500/15">
+              <a href={RESUME_URL} download className="inline-flex items-center gap-2 rounded-full border border-fuchsia-400/30 bg-fuchsia-500/10 px-4 py-2 text-xs font-semibold text-fuchsia-200 hover:bg-fuchsia-500/15">
                 Download Resume
               </a>
             </div>
@@ -107,14 +109,14 @@ function LinkedInIcon(props) {
     </svg>
   );
 }
-function LeetCodeIcon(props) {
+function HackerRankIcon(props) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
-      <path d="M13.7 3.6a1.3 1.3 0 1 1 1.8 1.8l-6.8 6.8 6.9 6.9a1.3 1.3 0 0 1-1.8 1.8l-7.8-7.8a1.3 1.3 0 0 1 0-1.8l7.7-7.7Z" />
-      <path d="M19.7 9.5a1.9 1.9 0 1 1 0 3.8h-6.1a1.9 1.9 0 1 1 0-3.8h6.1Z" />
+      <path d="M12 1.5 2.9 6.75v10.5L12 22.5l9.1-5.25V6.75L12 1.5Zm2.6 15.3h-1.5v-4.1h-2.2v4.1H9.4V7.2h1.5v4.1h2.2V7.2h1.5v9.6Z" />
     </svg>
   );
 }
+
 function MailIcon(props) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden {...props}>

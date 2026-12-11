@@ -6,6 +6,7 @@
 */
 
 import { useEffect, useRef, useState } from "react";
+import { EMAIL } from "../lib/site";
 import HackerRankImg from "../assets/Certi/HackerRank.webp";
 import JavaDSAImg from "../assets/Certi/JavaDSA.webp";
 import Neo4jGDSImg from "../assets/Certi/Neo4jGDS.webp";
@@ -43,54 +44,19 @@ export default function About() {
   }, []);
   const [selectedCert, setSelectedCert] = useState(null);
 
-  const summary = `Front-end developer and content writer with expertise in React, Tailwind CSS, HTML, CSS, Django and Java integration. Skilled in designing responsive, user-focused interfaces and producing clear, engaging, and SEO-friendly content, including blogs, technical guides, product copy, and UX microcopy. Proven track record of delivering projects such as e-commerce websites and a resume generator, combining creativity and functionality to build polished digital solutions that communicate effectively and drive results.`;
+  const summary = `Full-stack developer who started on the frontend and now works across the whole stack. At NewsMuncher I build React/TypeScript interfaces and the Django, PostgreSQL and Celery services behind them, for both the news platform and Snift, its stock-analysis product. Before that I freelanced on frontend work and wrote SEO content, so I care about how a product reads as much as how it runs.`;
 
   const experiences = [
     {
-      org: "Collagehai",
-      role: "Junior Content Writer",
-      period: "Aug 2025 – Oct 2025",
+      org: "NewsMuncher",
+      role: "Full-Stack Developer",
+      period: "Present",
       bullets: [
-        "Created SEO-optimized blogs, news stories, and web content for student audience",
-        "Enhanced readability and engagement through strategic content structuring",
-        "Collaborated with editorial team to maintain brand voice consistency",
-        "Delivered high-quality content under tight deadlines"
-      ],
-    },
-    {
-      org: "Foodsure / Legal4sure / Foodsure Machine",
-      role: "Content Writer and Social Media Manager",
-      period: "June 2025 – Aug 2025",
-      bullets: [
-        "Developed LinkedIn content strategy across 3 brands including articles and case studies",
-        "Generated SEO-optimized blog content for increased traffic and lead generation",
-        "Produced multimedia content for YouTube and Instagram platforms",
-        "Optimized Google My Business profiles for improved local search visibility",
-        "Managed executive LinkedIn presence for brand development"
-      ],
-    },
-    {
-      org: "Neo4j",
-      role: "Software Development Internship",
-      period: "Nov 2024 – Dec 2024",
-      bullets: [
-        "Developed a React-based resume generator using Neo4j for data storage",
-        "Implemented user authentication and profile management features",
-        "Designed responsive UI with Tailwind CSS for optimal user experience",
-        "Integrated Neo4j database for efficient data retrieval and storage"
-      ],
-    },
-    {
-      org:"Django India, PyDelhi, AWS Cloud Clubs, PyEuro, Virtual",
-      role: "Open Source Contributor and Volunteer",
-      period: "Apr 2023 - Present",
-      bullets: [ 
-  "Managed community content, social media updates, and event coverage for major tech communities.",
-  "Contributed to open source projects by fixing bugs, adding features, and improving documentation.",
-  "Assisted in organizing virtual events, webinars, and meetups to foster community engagement.",
-  "Collaborated with developers and community members to enhance project visibility and impact.",
-  "Interviewed industry experts and produced blogs and posts that drove engagement.",
-  "Invited by Microsoft to cover a Grafana event, producing high-engagement content and interviews"
+        "Build features end to end for NewsMuncher, a personalized news discovery platform, and Snift, its stock-analysis product (React + TypeScript, Django REST Framework, PostgreSQL, Celery, Redis)",
+        "Designed a DVM (Durability, Valuation, Momentum) stock-scoring service with adaptive weighting and concurrent scoring of top picks",
+        "Shipped a quarterly-financials feature: new Django model, two-layer cache, and a tabbed frontend view",
+        "Moved exchange-news fetching to Celery background tasks and improved the TextRank article summarizer",
+        "Added a Telegram channel to the company's AI assistant: account linking, secure webhook, Celery worker and CI/CD env setup",
       ],
     },
     {
@@ -98,10 +64,45 @@ export default function About() {
       role: "Front-End Developer | Freelance / Project-Based Work",
       period: "Oct 2023 - Present",
       bullets: [
-        "Lead content strategy and creation for company growth initiatives",
-        "Produce SEO-optimized educational content for student audience",
-        "Manage editorial calendar and content distribution",
-        "Drive engagement through targeted content campaigns"
+        "Build responsive React + Tailwind sites for small businesses and individual clients",
+        "Turn client briefs into shipped pages: layout, copy, SEO basics and deployment",
+      ],
+    },
+    {
+      org: "Collagehai",
+      role: "Junior Content Writer",
+      period: "Aug 2025 – Oct 2025",
+      bullets: [
+        "Wrote SEO-optimized blogs, news stories and web content for a student audience",
+        "Structured content for readability and engagement under tight deadlines",
+      ],
+    },
+    {
+      org: "Foodsure / Legal4sure / Foodsure Machine",
+      role: "Content Writer and Social Media Manager",
+      period: "June 2025 – Aug 2025",
+      bullets: [
+        "Ran LinkedIn content strategy across 3 brands, including articles and case studies",
+        "Wrote SEO blog content for traffic and lead generation; optimized Google Business profiles",
+      ],
+    },
+    {
+      org: "Neo4j",
+      role: "Software Development Internship",
+      period: "Nov 2024 – Dec 2024",
+      bullets: [
+        "Built a React + Tailwind resume generator with Neo4j as the data store",
+        "Implemented authentication and profile management",
+      ],
+    },
+    {
+      org:"Django India, PyDelhi, AWS Cloud Clubs, PyEuro, Virtual",
+      role: "Open Source Contributor and Volunteer",
+      period: "Apr 2023 - Present",
+      bullets: [
+        "Fix bugs, add features and improve docs in community open-source projects",
+        "Help run virtual events and meetups, and cover them in blogs and interviews",
+        "Invited by Microsoft to cover the Grafana & Friends event in Noida",
       ],
     },
   ];
@@ -111,44 +112,34 @@ export default function About() {
     "Ranked top 5% in a web development course of 150 students.",
     "Successfully launched 10+ personal and academic projects.",
     "Executed end‑to‑end digital content strategy across platforms.",
-    "Improved local search visibility with Google My Business management.",
-    "Strengthened professional branding via LinkedIn content ops.",
-    "CGPA: 7.57 (IGNOU).",
+    "Shipped production features for a live news platform and a stock-analysis product.",
   ];
 
   const skillGroups = [
     {
       title: "Frontend",
-      items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Tailwind CSS"],
+      items: ["React", "TypeScript", "JavaScript", "Tailwind CSS", "Material UI", "HTML", "CSS", "Vite"],
     },
     {
-      title: "Backend & Languages",
-      items: ["Node.js", "Django", "PHP", "Python", "Java", "Data Structures"],
+      title: "Backend",
+      items: ["Python", "Django", "Django REST Framework", "Celery", "FastAPI", "Node.js", "Java"],
     },
     {
-      title: "Tools & Workflow",
-      items: ["Git", "GitHub"],
+      title: "Data & DevOps",
+      items: ["PostgreSQL", "Redis", "Neo4j", "Docker", "GitHub Actions", "Git", "Linux / WSL"],
     },
     {
       title: "Content & SEO",
-      items: [
-        "Blogging",
-        "Content Writing",
-        "SEO",
-        "UX Microcopy",
-        "Social Media Marketing",
-        "LinkedIn",
-        "Google My Business",
-      ],
+      items: ["Technical writing", "SEO", "UX microcopy", "Content strategy"],
     },
   ];
 
   const certifications = [
     {
-      name: "Software Engineer",
+      name: "HackerRank Software Engineer",
       issuer: "HackerRank",
       date: "2024-05-01",
-      value: "Credential ID: SE-12345",
+      value: "Verified certificate",
       image: HackerRankImg,
       link: "https://www.hackerrank.com/certificates/599ab21852ab",
       description:
@@ -190,7 +181,7 @@ export default function About() {
       date: "2025-02-01",
       value: "Advanced",
       image: ReactNativeImg,
-      link: "#",
+      link: null,
       description:
         "Advanced React Native patterns: navigation, performance, native modules, and scalable app architecture.",
     },
@@ -209,7 +200,7 @@ export default function About() {
           </div>
           <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
             <span className="bg-gradient-to-r from-white via-white to-slate-300 bg-clip-text text-transparent">
-              A blend of code and content
+              Frontend roots, full-stack work
             </span>
           </h2>
           <p className="mt-4 text-pretty text-slate-300">
@@ -238,7 +229,7 @@ export default function About() {
                     <ul className="mt-2 space-y-1.5 text-sm text-slate-300">
                       {exp.bullets.map((b, j) => (
                         <li key={j} className={`flex items-start gap-2 transition-all duration-700 ease-out ${entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'}`} style={{ transitionDelay: `${j * 40 + 200}ms` }}>
-                          <CheckIcon className="mt-1 h-4 w-4 text-emerald-400" />
+                          <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-emerald-400" />
                           <span>{b}</span>
                         </li>
                       ))}
@@ -255,7 +246,7 @@ export default function About() {
               <ul className="space-y-2 text-sm text-slate-300">
                 {achievements.map((a, i) => (
                   <li key={i} className={`flex items-start gap-2 transition-all duration-700 ease-out ${entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'}`} style={{ transitionDelay: `${i * 60 + 200}ms` }}>
-                    <SparkleIcon className="mt-1 h-4 w-4 text-fuchsia-300" />
+                    <SparkleIcon className="mt-1 h-4 w-4 shrink-0 text-fuchsia-300" />
                     <span>{a}</span>
                   </li>
                 ))}
@@ -265,16 +256,16 @@ export default function About() {
             {/* Quick contact */}
             <div className={`mt-6 grid grid-cols-1 gap-4 transition-all duration-700 ease-out ${entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`} style={{ transitionDelay: '260ms' }}>
               <a
-                href="mailto:sparshsharma1409@gmail.com"
+                href={`mailto:${EMAIL}`}
                 className="group inline-flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-slate-300 backdrop-blur transition hover:bg-white/10"
               >
                 <span className="inline-flex items-center gap-2">
-                  <MailIcon className="h-4 w-4" /> sparshsharma1409@gmail.com
+                  <MailIcon className="h-4 w-4" /> {EMAIL}
                 </span>
                 <ArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </a>
               <a
-                href="tel:8130647877"
+                href="tel:+918130647877"
                 className="group inline-flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-slate-300 backdrop-blur transition hover:bg-white/10"
               >
                 <span className="inline-flex items-center gap-2">
@@ -456,7 +447,12 @@ function CertModal({ cert, onClose }) {
       if (e.key === 'Escape') handleClose();
     };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+    };
   }, []);
   if (!cert) return null;
   const pretty = cert.date ? new Date(cert.date).toLocaleDateString(undefined, { year: 'numeric', month: 'short' }) : '';
@@ -473,7 +469,7 @@ function CertModal({ cert, onClose }) {
         </button>
         <div className={`relative aspect-[16/9] w-full overflow-hidden bg-slate-800 transition-transform duration-500 ${show ? 'scale-100' : 'scale-105'}`}>
           {cert.image ? (
-            <img src={cert.image} alt={cert.name} className="h-full w-full object-cover" />
+            <img src={cert.image} alt={cert.name} loading="lazy" className="h-full w-full object-contain" />
           ) : (
             <div className="h-full w-full bg-gradient-to-br from-slate-800 to-slate-900" />
           )}
@@ -488,7 +484,7 @@ function CertModal({ cert, onClose }) {
           </div>
           {cert.link && (
             <div className="mt-4">
-              <a href={cert.link} target="_blank" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-medium text-slate-100 hover:bg-white/15">
+              <a href={cert.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-medium text-slate-100 hover:bg-white/15">
                 Verify <ArrowIcon className="h-3.5 w-3.5" />
               </a>
             </div>

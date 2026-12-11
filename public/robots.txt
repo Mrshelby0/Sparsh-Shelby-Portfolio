@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-eta-lovat-73.vercel.app/sitemap.xml

@@ -7,10 +7,16 @@
 */
 
 import { useEffect, useRef, useState } from "react";
+import { EMAIL, LINKS, RESUME_URL } from "../lib/site";
+
+// Optional: set VITE_WEB3FORMS_KEY in Vercel (free key from web3forms.com)
+// and the form sends straight to your inbox. Without it, it falls back to mailto.
+const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 
 export default function Contact() {
   const sectionRef = useRef(null);
   const [entered, setEntered] = useState(false);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
@@ -30,23 +36,25 @@ export default function Contact() {
   const achievements = [
     "Increased website traffic by 200% through SEO strategies.",
     "Ranked top 5% in a web development course of 150 students.",
-    "Successfully launched 10+ personal and academic projects.",
-    "Executed end‑to‑end content strategy across platforms.",
+    "Shipped 10+ personal, freelance and production projects.",
+    "Neo4j Certified Professional and Graph Data Science certified.",
   ];
 
   const skills = [
     "React",
-    "TailwindCSS",
     "TypeScript",
-    "JavaScript",
+    "Tailwind CSS",
     "Django",
-    "Java",
-    "Node.js",
-    "SEO",
-    "UX Microcopy",
+    "DRF",
+    "PostgreSQL",
+    "Celery",
+    "Redis",
+    "Docker",
+    "Python",
   ];
 
   const experiences = [
+    { label: "Full-Stack @ NewsMuncher", desc: "Present" },
     { label: "Frontend Dev @ Upwork", desc: "Oct '23 - Present" },
     { label: "Neo4j Intern", desc: "Nov-Dec '24" },
     { label: "Content @ Foodsure", desc: "Jun-Aug '25" },
@@ -55,35 +63,54 @@ export default function Contact() {
   ];
 
   const certs = [
-    "Software Engineer",
+    "HackerRank Software Engineer",
     "Apna College — DSA with Java",
     "Neo4j Graph Data Science Certification",
     "Neo4j Certified Professional",
     "Cutshort Certified React Native — Advanced",
   ];
 
-  function onSubmit(e) {
+  async function onSubmit(e) {
     e.preventDefault();
-    const fd = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const fd = new FormData(form);
     const name = fd.get("name") || "";
     const email = fd.get("email") || "";
-    const subject = fd.get("subject") || "Portfolio Inquiry";
+    const subject = fd.get("subject") || "Portfolio inquiry";
     const message = fd.get("message") || "";
 
-    const body = `Hi Sparsh,%0D%0A%0D%0A${encodeURIComponent(message)}%0D%0A%0D%0A— ${encodeURIComponent(
-      name
-    )}%0D%0A${encodeURIComponent(email)}`;
+    if (WEB3FORMS_KEY) {
+      setStatus("sending");
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ access_key: WEB3FORMS_KEY, name, email, subject, message, from_name: "Portfolio contact form" }),
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message);
+        setStatus("sent");
+        form.reset();
+      } catch {
+        setStatus("error");
+      }
+      return;
+    }
 
-    const mailto = `mailto:sparshsharma1409@gmail.com?subject=${encodeURIComponent(
-      subject
-    )}&body=${body}`;
-    window.location.href = mailto;
+    const body = `Hi Sparsh,
+
+${message}
+
+— ${name}
+${email}`;
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   const socials = [
-    { label: "GitHub", href: "#", icon: GitHubIcon },
-    { label: "LinkedIn", href: "#", icon: LinkedInIcon },
-    { label: "LeetCode", href: "https://leetcode.com/", icon: LeetCodeIcon },
+    { label: "GitHub", href: LINKS.github, icon: GitHubIcon },
+    { label: "LinkedIn", href: LINKS.linkedin, icon: LinkedInIcon },
+    { label: "HackerRank", href: LINKS.hackerrank, icon: HackerRankIcon },
+    { label: "Medium", href: LINKS.medium, icon: PenIcon },
   ];
 
   return (
@@ -103,7 +130,7 @@ export default function Contact() {
             </span>
           </h2>
           <p className="mt-4 text-pretty text-slate-300">
-            Front‑end developer & content writer. Based remote‑friendly. Available for freelance and full‑time roles.
+            Full-stack developer based in Delhi NCR, working remotely. Open to freelance projects and full-time roles.
           </p>
         </div>
 
@@ -116,32 +143,33 @@ export default function Contact() {
               </div>
               <form onSubmit={onSubmit} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-1">
-                  <label className="mb-1 block text-xs text-slate-400">Name</label>
-                  <input name="name" className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400 outline-none backdrop-blur focus:border-white/20" placeholder="Your name" />
+                  <label htmlFor="contact-name" className="mb-1 block text-xs text-slate-400">Name</label>
+                  <input id="contact-name" name="name" className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400 outline-none backdrop-blur focus:border-white/20" placeholder="Your name" />
                 </div>
                 <div className="sm:col-span-1">
-                  <label className="mb-1 block text-xs text-slate-400">Email</label>
-                  <input type="email" name="email" required className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400 outline-none backdrop-blur focus:border-white/20" placeholder="you@example.com" />
+                  <label htmlFor="contact-email" className="mb-1 block text-xs text-slate-400">Email</label>
+                  <input type="email" id="contact-email" name="email" required className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400 outline-none backdrop-blur focus:border-white/20" placeholder="you@example.com" />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="mb-1 block text-xs text-slate-400">Subject</label>
-                  <input name="subject" className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400 outline-none backdrop-blur focus:border-white/20" placeholder="Project, collaboration, or role" />
+                  <label htmlFor="contact-subject" className="mb-1 block text-xs text-slate-400">Subject</label>
+                  <input id="contact-subject" name="subject" className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400 outline-none backdrop-blur focus:border-white/20" placeholder="Project, collaboration, or role" />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="mb-1 block text-xs text-slate-400">Message</label>
-                  <textarea name="message" rows={5} className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400 outline-none backdrop-blur focus:border-white/20" placeholder="Describe what you need help with..." />
+                  <label htmlFor="contact-message" className="mb-1 block text-xs text-slate-400">Message</label>
+                  <textarea id="contact-message" name="message" rows={5} className="w-full rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-400 outline-none backdrop-blur focus:border-white/20" placeholder="Describe what you need help with..." />
                 </div>
                 <div className="sm:col-span-2 mt-2 flex flex-wrap items-center gap-3">
-                  <button type="submit" className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 px-6 py-2.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5">
-                    Send Message
+                  <button type="submit" disabled={status === "sending"} className="group inline-flex disabled:opacity-60 items-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 px-6 py-2.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5">
+                    {status === "sending" ? "Sending…" : "Send Message"}
                     <ArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </button>
-                  <a href="mailto:sparshsharma1409@gmail.com" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-slate-100 backdrop-blur transition hover:bg-white/10">
+                  <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-slate-100 backdrop-blur transition hover:bg-white/10">
                     <MailIcon className="h-4 w-4" /> Email directly
                   </a>
-                  <a href="tel:8130647877" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-slate-100 backdrop-blur transition hover:bg-white/10">
-                    <PhoneIcon className="h-4 w-4" /> Call
-                  </a>
+                  <p role="status" aria-live="polite" className="w-full text-sm">
+                    {status === "sent" && <span className="text-emerald-300">Thanks! Your message is on its way. I usually reply within a day.</span>}
+                    {status === "error" && <span className="text-rose-300">Something went wrong. Please email me directly instead.</span>}
+                  </p>
                 </div>
               </form>
             </div>
@@ -155,7 +183,7 @@ export default function Contact() {
               <ul className="space-y-2 text-sm text-slate-300">
                 {achievements.map((a, i) => (
                   <li key={i} className={`flex items-start gap-2 transition-all duration-700 ease-out ${entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'}`} style={{ transitionDelay: `${i * 60 + 180}ms` }}>
-                    <CheckIcon className="mt-1 h-4 w-4 text-emerald-400" />
+                    <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-emerald-400" />
                     <span>{a}</span>
                   </li>
                 ))}
@@ -206,7 +234,7 @@ export default function Contact() {
                   key={label}
                   href={href}
                   target={href?.startsWith("http") ? "_blank" : undefined}
-                  rel={href?.startsWith("http") ? "noreferrer" : undefined}
+                  rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
                   aria-label={label}
                   className={`inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300 transition-all duration-700 ease-out hover:text-white ${entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'}`}
                   style={{ transitionDelay: `${i * 50 + 240}ms` }}
@@ -222,7 +250,7 @@ export default function Contact() {
         {/* Bottom CTA */}
         <div className={`mt-12 flex flex-wrap items-center justify-center gap-4 transition-all duration-700 ease-out ${entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'}`} style={{ transitionDelay: '260ms' }}>
           <a
-            href={(import.meta.env.BASE_URL?.endsWith('/') ? import.meta.env.BASE_URL : (import.meta.env.BASE_URL || '/') + '/') + 'SparshResume.pdf'}
+            href={RESUME_URL}
             download
             className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 to-fuchsia-500 px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5"
           >
@@ -266,13 +294,6 @@ function MailIcon(props) {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden {...props}>
       <path d="M4 6h16v12H4z" />
       <path d="m4 7 8 6 8-6" />
-    </svg>
-  );
-}
-function PhoneIcon(props) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden {...props}>
-      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.77.65 2.6a2 2 0 0 1-.45 2.11L8 9a16 16 0 0 0 7 7l.57-.2a2 2 0 0 1 2.11.45c.83.31 1.7.53 2.6.65A2 2 0 0 1 22 16.92z" />
     </svg>
   );
 }
@@ -336,11 +357,20 @@ function LinkedInIcon(props) {
     </svg>
   );
 }
-function LeetCodeIcon(props) {
+function HackerRankIcon(props) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
-      <path d="M13.7 3.6a1.3 1.3 0 1 1 1.8 1.8l-6.8 6.8 6.9 6.9a1.3 1.3 0 0 1-1.8 1.8l-7.8-7.8a1.3 1.3 0 0 1 0-1.8l7.7-7.7Z" />
-      <path d="M19.7 9.5a1.9 1.9 0 1 1 0 3.8h-6.1a1.9 1.9 0 1 1 0-3.8h6.1Z" />
+      <path d="M12 1.5 2.9 6.75v10.5L12 22.5l9.1-5.25V6.75L12 1.5Zm2.6 15.3h-1.5v-4.1h-2.2v4.1H9.4V7.2h1.5v4.1h2.2V7.2h1.5v9.6Z" />
     </svg>
   );
 }
+
+function PenIcon(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden {...props}>
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+    </svg>
+  );
+}
+

@@ -7,94 +7,84 @@
 
 import { useMemo, useState, useEffect, useRef } from "react";
 
+// Defined at module level so the array (and the filter list built from it)
+// isn't recreated on every render.
+const PROJECTS = [
+  {
+    title: "NewsMuncher",
+    period: "Present",
+    category: "Full-stack",
+    summary:
+      "Personalized news discovery platform: topic feeds, fine-grained feed filters, keep/pass feedback that tunes the feed, a news map, and grouped events and stories. I build features across the React/TypeScript frontend and the Django + Celery backend, from the feed scrubber and multi-step auth modal to the article summarization pipeline.",
+    tags: ["React", "TypeScript", "Django", "Celery", "PostgreSQL"],
+    href: "https://newsmuncher.com",
+    linkLabel: "Visit site",
+    featured: true,
+  },
+  {
+    title: "Snift",
+    period: "Present",
+    category: "Full-stack",
+    summary:
+      "Stock-analysis product from the NewsMuncher team. I designed the DVM score (Durability, Valuation, Momentum), a composite stock rating with adaptive weighting for missing data, and built quarterly financials with a two-layer cache, plus on-demand news backfill when you click a date on a stock chart.",
+    tags: ["Django REST Framework", "Redis", "React", "MUI", "Finance"],
+    href: null,
+    featured: true,
+  },
+  {
+    title: "WhatsAssist: Telegram channel",
+    period: "Nov 2026",
+    category: "Full-stack",
+    summary:
+      "Brought a WhatsApp-based AI assistant to Telegram: one-time account-linking tokens, a webhook with secret-header verification, Celery workers that call the LLM and reply, and the CI/CD environment changes to ship it.",
+    tags: ["Django", "Celery", "Telegram Bot API", "GitHub Actions"],
+    href: null,
+  },
+  {
+    title: "Anime Avenue",
+    period: "Mar 2025 – Apr 2025",
+    category: "Frontend",
+    summary:
+      "E-commerce store for an anime merchandise business: katanas, figures, posters and collectibles, with a Japanese-inspired layout and smooth browsing on every screen size.",
+    tags: ["React", "Tailwind CSS", "FastAPI", "E-commerce"],
+    href: "https://mrshelby0.github.io/anime-aveniue/",
+    linkLabel: "Live demo",
+  },
+  {
+    title: "Pawzz: NGO website",
+    period: "Mar 2025 – Apr 2025",
+    category: "Frontend",
+    summary:
+      "Responsive site for an animal-welfare non-profit, with event listings, donation flow and volunteer sign-up.",
+    tags: ["React", "Tailwind CSS", "Non-profit"],
+    href: "https://mrshelby0.github.io/Pawzz/",
+    linkLabel: "Live demo",
+  },
+  {
+    title: "Video Parser",
+    period: "Feb 2025",
+    category: "Full-stack",
+    summary:
+      "Upload a video, extract its subtitles with ccextractor, and search the transcript by keyword. Processing runs as Celery tasks, with DynamoDB for storage and search.",
+    tags: ["Django", "Celery", "AWS DynamoDB", "Python"],
+    href: "https://github.com/adamofarch/video_parser",
+    linkLabel: "Source",
+  },
+  {
+    title: "Valorant Esports Assistant",
+    period: "Sep 2024",
+    category: "AI",
+    summary:
+      "Scouting assistant that answers questions about players and teams, built on Amazon Bedrock with data stored in S3.",
+    tags: ["AWS Bedrock", "S3", "LLM"],
+    href: "https://github.com/Mrshelby0/VALORANT-Esports-Assistant",
+    linkLabel: "Source",
+  },
+];
+
 export default function Projects() {
-  const projects = [
-    {
-      title:" NGO Website",
-      period: "Mar 2025 – Apr 2025",
-      summary:
-        "Developed a responsive website for a non-profit organization using React and Tailwind CSS. Features include event management, donation integration, and volunteer sign-up forms.",
-      tags: ["React", "TailwindCSS", "Non-Profit", "Web Development"],
-      href: "https://mrshelby0.github.io/Pawzz/",
-      featured: true,
-    },
-
-    
-    {
-      title: "ANIME AVENUE",
-      period : "Mar 2025 – Apr 2025",
-      summary:
-      "Anime Avenue is a fully responsive e-commerce website designed for anime enthusiasts to explore and purchase anime-themed merchandise such as katanas, keychains, action figures, posters, and collectibles. The platform delivers a seamless shopping experience through a modern interface, smooth navigation, and a visually engaging layout inspired by Japanese design aesthetics.",
-      tags: ["React", "E-commerce", "TailwindCSS", "Frontend"],
-      href: "https://mrshelby0.github.io/anime-aveniue/",
-      featured: true,
-    },
-
-    
-    {
-      title: "Video Parser",
-      period: "Feb 2025",
-      summary:
-        "Django-based app to upload videos, extract subtitles via ccextractor, and search keywords in transcripts. Celery for async tasks, AWS DynamoDB for storage and querying.",
-      tags: ["Django", "Celery", "AWS", "DynamoDB", "Video", "Python"],
-      href: "https://github.com/adamofarch/video_parser",
-      featured: true,
-    },
-    {
-      title: "Car Showcase Website",
-      period: "Nov 2024 – Dec 2024",
-      summary:
-        "Sleek, responsive platform to display a car collection with specs, high-quality images, and smooth interactions.",
-      tags: ["React", "TailwindCSS", "UI", "Frontend"],
-      href: "https://github.com/Mrshelby0/car-showcase-website",
-    },
-    {
-      title: "Apple Website Clone",
-      period: "Oct 2024 – Nov 2024",
-      summary:
-        "iPhone-style home screen clone to learn React fundamentals with components, layout, and transitions.",
-      tags: ["React", "Learning", "UI"],
-      href: "https://github.com/Mrshelby0/Iphone_clone_Reactjs",
-    },
-    {
-      title: "Java Intermediate Projects",
-      period: "Oct 2024 – Nov 2024",
-      summary:
-        "Collection of intermediate Java projects covering OOP, file handling, multithreading, and data structures.",
-      tags: ["Java", "OOP", "Multithreading", "Data Structures"],
-      href: "https://github.com/Mrshelby0/Java-advance-projects-",
-    },
-    {
-      title: "Resume Generator",
-      period: "Oct 2024 – Nov 2024",
-      summary:
-        "Interactive resume builder with responsive design and real-time preview. Built with HTML, Tailwind CSS, and JavaScript.",
-      tags: ["HTML", "CSS", "TailwindCSS", "JavaScript", "Tool"],
-      href: "https://github.com/Mrshelby0/Resume_Generator",
-    },
-    {
-      title: "Valorant Esports Assistant",
-      period: "Sep 2024",
-      summary:
-        "Digital assistant for scouting and recruitment using Amazon Bedrock and S3. Fetches data and provides insights on players and teams.",
-      tags: ["AWS", "Bedrock", "S3", "Assistant", "AI"],
-      href: "https://github.com/Mrshelby0/VALORANT-Esports-Assistant",
-    },
-    {
-      title: "Project Idea Hub",
-      period: "Jun 2024 – Sep 2025",
-      summary:
-        "Final-year project: a platform to discover and shape creative project ideas across levels and domains.",
-      tags: ["Platform", "Web", "Ideas"],
-      href: "https://github.com/Mrshelby0/college_project",
-    },
-  ];
-
-  const allTags = useMemo(() => {
-    const set = new Set(["All"]);
-    projects.forEach((p) => p.tags.forEach((t) => set.add(t)));
-    return Array.from(set);
-  }, [projects]);
+  const projects = PROJECTS;
+  const allTags = useMemo(() => ["All", ...new Set(projects.map((p) => p.category))], [projects]);
 
   const [active, setActive] = useState("All");
   const sectionRef = useRef(null);
@@ -129,7 +119,7 @@ export default function Projects() {
     };
   }, []);
 
-  const visible = projects.filter((p) => active === "All" || p.tags.includes(active));
+  const visible = projects.filter((p) => active === "All" || p.category === active);
 
   return (
     <section id="projects" ref={sectionRef} className="relative isolate overflow-clip bg-slate-950 py-20 text-slate-100 sm:py-28">
@@ -144,11 +134,11 @@ export default function Projects() {
           </div>
           <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
             <span className="bg-gradient-to-r from-white via-white to-slate-300 bg-clip-text text-transparent">
-              Selected work & experiments
+              Selected work
             </span>
           </h2>
           <p className="mt-4 text-pretty text-slate-300">
-            A mix of web apps, tools, and learning builds — focusing on clean UIs, performance, and practical value.
+            Production work at NewsMuncher first, then freelance and personal builds.
           </p>
         </div>
 
@@ -170,7 +160,7 @@ export default function Projects() {
         </div>
 
         {/* Grid */}
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-flow-dense grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((p, idx) => (
             <ProjectCard key={p.title + idx} project={p} delay={idx * 80 + 160} entered={entered} />
           ))}
@@ -192,7 +182,7 @@ export default function Projects() {
 }
 
 function ProjectCard({ project, delay = 0, entered = false }) {
-  const { title, period, summary, tags, href, featured } = project;
+  const { title, period, summary, tags, href, featured, linkLabel = "View project" } = project;
   return (
     <div
       className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-md transition-all duration-700 ease-out hover:-translate-y-1 ${entered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'} ${
@@ -226,15 +216,21 @@ function ProjectCard({ project, delay = 0, entered = false }) {
         ))}
       </div>
 
-      <div className="mt-4 flex items-center gap-3">
-        <a
-          href={href}
-          target={href?.startsWith("http") ? "_blank" : undefined}
-          rel={href?.startsWith("http") ? "noreferrer" : undefined}
-          className="group/btn inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-medium text-slate-100 transition hover:bg-white/15"
-        >
-          View Project <ExternalIcon className="h-3.5 w-3.5 transition-transform group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
-        </a>
+      <div className="mt-auto flex items-center gap-3 pt-4">
+        {href ? (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group/btn inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-medium text-slate-100 transition hover:bg-white/15"
+          >
+            {linkLabel} <ExternalIcon className="h-3.5 w-3.5 transition-transform group-hover/btn:-translate-y-0.5 group-hover/btn:translate-x-0.5" />
+          </a>
+        ) : (
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-xs text-slate-400">
+            Company project · code is private
+          </span>
+        )}
       </div>
     </div>
   );

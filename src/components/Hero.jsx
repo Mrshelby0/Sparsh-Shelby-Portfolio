@@ -9,45 +9,45 @@
 */
 
 import { useEffect, useRef, useState } from "react";
+import { EMAIL, LINKS, PHOTO_URL, RESUME_URL } from "../lib/site";
 
 export default function Hero({
   name = "Sparsh Sharma",
-  title = "Front‑End Developer & Content Writer",
-  tagline = "React • Tailwind CSS • Django • Java • SEO-friendly content",
+  title = "Full‑Stack Developer · React + Django",
+  tagline = "I build news and fintech products at NewsMuncher: fast React/TypeScript interfaces on top of Django, PostgreSQL and Celery pipelines.",
   ctas = {
     primary: { label: "View Projects", href: "#projects" },
-    secondary: { label: "Email Me", href: "mailto:sparshsharma1409@gmail.com" },
+    secondary: { label: "Email Me", href: `mailto:${EMAIL}` },
   },
   socials = [
-    { label: "GitHub", href: "https://github.com/Mrshelby0", icon: GitHubIcon },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/sparsh-sharma-2805bb291/", icon: LinkedInIcon },
-    { label: "HackerRank", href: "https://www.hackerrank.com/profile/sparshsharma1409", icon: LeetCodeIcon },
-    { label: "Email", href: "mailto:sparshsharma1409@gmail.com", icon: MailIcon },
-    { label: "Call", href: "tel:8130647877", icon: PhoneIcon },
+    { label: "GitHub", href: LINKS.github, icon: GitHubIcon },
+    { label: "LinkedIn", href: LINKS.linkedin, icon: LinkedInIcon },
+    { label: "HackerRank", href: LINKS.hackerrank, icon: HackerRankIcon },
+    { label: "Email", href: `mailto:${EMAIL}`, icon: MailIcon },
   ],
   highlights = [
-    { value: "10+", label: "Projects launched" },
+    { value: "10+", label: "Projects shipped" },
     { value: "200%", label: "Traffic growth via SEO" },
     { value: "Top 5%", label: "of 150 students" },
-    { value: "7.57", label: "CGPA" },
   ],
   skills = [
     "React",
-    "TailwindCSS",
     "TypeScript",
-    "JavaScript",
-    "HTML",
-    "CSS",
+    "Tailwind CSS",
     "Django",
+    "DRF",
+    "PostgreSQL",
+    "Celery",
+    "Redis",
+    "Docker",
+    "Python",
     "Java",
-    "Node.js",
-    "SEO",
-    "UX Microcopy",
   ],
   experiences = [
-    { label: "Upwork", desc: "Freelancer — Front‑end & Content" },
-    { label: "Foodsure", desc: "Content Writer" },
-    { label: "Collegehai", desc: "Content Writer (Full‑Time)" },
+    { label: "NewsMuncher" },
+    { label: "Snift" },
+    { label: "Upwork" },
+    { label: "Open Source" },
   ],
 }) {
   const [spot, setSpot] = useState({ x: 50, y: 50 });
@@ -135,7 +135,7 @@ export default function Hero({
               {ctas.secondary.label}
             </a>
             <a
-              href={(import.meta.env.BASE_URL?.endsWith('/') ? import.meta.env.BASE_URL : (import.meta.env.BASE_URL || '/') + '/') + 'SparshResume.pdf'}
+              href={RESUME_URL}
               download
               className="inline-flex items-center gap-2 rounded-full border border-fuchsia-500/30 bg-fuchsia-500/10 px-6 py-3 text-sm font-semibold text-fuchsia-200 hover:bg-fuchsia-500/15"
             >
@@ -162,7 +162,7 @@ export default function Hero({
           </div>
 
           {/* Stats */}
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:max-w-lg sm:grid-cols-4">
+          <div className="mt-8 grid gap-3 sm:max-w-md grid-cols-3">
             {highlights.map((h, i) => (
               <div
                 key={h.label}
@@ -180,45 +180,49 @@ export default function Hero({
 
         {/* Right: Orbit + Glass card */}
         <div
-          className={`relative mx-auto flex w-full max-w-xl items-center justify-center transition-all duration-700 ease-out ${entered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
+          className={`relative mx-auto flex w-full max-w-xl flex-col items-center justify-center gap-8 pb-4 transition-all duration-700 ease-out ${entered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}
           style={{ transitionDelay: "200ms" }}
         >
           {/* Tech Orbit */}
-          <div className="relative h-64 w-64 sm:h-72 sm:w-72 md:h-80 md:w-80">
+          <div className="relative h-56 w-56 sm:h-64 sm:w-64 lg:h-72 lg:w-72">
             <div className="absolute inset-0 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur" />
             {/* rotating ring */}
             <div className="absolute inset-0 animate-[spin_22s_linear_infinite]">
               <OrbitIcon className="-top-2 left-1/2 h-8 w-8 -translate-x-1/2" Icon={ReactLogo} />
               <OrbitIcon className="top-1/2 -right-2 h-8 w-8 -translate-y-1/2" Icon={TailwindLogo} />
               <OrbitIcon className="-bottom-2 left-1/2 h-7 w-7 -translate-x-1/2" Icon={DjangoLogo} />
-              <OrbitIcon className="top-1/2 -left-2 h-8 w-8 -translate-y-1/2" Icon={JavaLogo} />
+              <OrbitIcon className="top-1/2 -left-2 h-8 w-8 -translate-y-1/2" Icon={TsLogo} />
             </div>
             {/* inner ring */}
             <div className="absolute inset-7 animate-[spin_18s_linear_reverse_infinite]">
               <OrbitIcon className="-top-1 left-1/2 h-6 w-6 -translate-x-1/2" Icon={NodeLogo} />
-              <OrbitIcon className="-left-1 top-1/2 h-6 w-6 -translate-y-1/2" Icon={SeoIcon} />
+              <OrbitIcon className="-left-1 top-1/2 h-6 w-6 -translate-y-1/2" Icon={DbLogo} />
             </div>
 
             {/* Center avatar */}
             <div className="absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/15 bg-gradient-to-br from-slate-800 to-slate-900 p-1 shadow-inner sm:h-32 sm:w-32">
-              <div className="flex h-full w-full items-center justify-center rounded-full bg-[radial-gradient(ellipse_at_top_left,rgba(255,255,255,0.12),transparent_40%)] text-2xl font-bold">
-               SS
-              </div>
+              <img
+                src={PHOTO_URL}
+                alt="Sparsh Sharma"
+                width="128"
+                height="128"
+                className="h-full w-full rounded-full object-cover"
+              />
             </div>
           </div>
 
           {/* Glass highlight card */}
-          <div className="pointer-events-auto absolute -bottom-10 right-0 w-[min(92%,22rem)] rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md sm:-bottom-12 sm:right-2">
+          <div className="relative w-full max-w-sm rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
             <div className="pointer-events-none absolute inset-0 -z-10 rounded-2xl bg-gradient-to-br from-fuchsia-500/10 via-transparent to-indigo-500/10 opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100" />
             <div className="flex items-center gap-2 text-xs text-slate-400">
               <span className="inline-flex h-2 w-2 rounded-full bg-emerald-400/90" />
               Resume highlights
             </div>
             <ul className="mt-3 space-y-2 text-sm text-slate-300">
-              <li className="flex items-start gap-2"><CheckIcon className="mt-0.5 h-4 w-4 text-emerald-400" /> Increased website traffic by 200% through SEO.</li>
-              <li className="flex items-start gap-2"><CheckIcon className="mt-0.5 h-4 w-4 text-emerald-400" /> Ranked top 5% in course of 150 students.</li>
-              <li className="flex items-start gap-2"><CheckIcon className="mt-0.5 h-4 w-4 text-emerald-400" /> 10+ personal and academic projects launched.</li>
-              <li className="flex items-start gap-2"><CheckIcon className="mt-0.5 h-4 w-4 text-emerald-400" /> End‑to‑end content strategy across platforms.</li>
+              <li className="flex items-start gap-2"><CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /> Building NewsMuncher &amp; Snift: news discovery and stock analysis, end to end.</li>
+              <li className="flex items-start gap-2"><CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /> Shipped a Telegram channel for an AI assistant, from webhook to Celery worker.</li>
+              <li className="flex items-start gap-2"><CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /> Grew a client site&apos;s traffic 200% through SEO.</li>
+              <li className="flex items-start gap-2"><CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /> Neo4j certified; top 5% of a 150-student web dev course.</li>
             </ul>
             <div className="mt-3 flex flex-wrap gap-2">
               {experiences.map((e) => (
@@ -320,14 +324,32 @@ function LinkedInIcon(props) {
   );
 }
 
-function LeetCodeIcon(props) {
+function HackerRankIcon(props) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
-      <path d="M13.7 3.6a1.3 1.3 0 1 1 1.8 1.8l-6.8 6.8 6.9 6.9a1.3 1.3 0 0 1-1.8 1.8l-7.8-7.8a1.3 1.3 0 0 1 0-1.8l7.7-7.7Z" />
-      <path d="M19.7 9.5a1.9 1.9 0 1 1 0 3.8h-6.1a1.9 1.9 0 1 1 0-3.8h6.1Z" />
+      <path d="M12 1.5 2.9 6.75v10.5L12 22.5l9.1-5.25V6.75L12 1.5Zm2.6 15.3h-1.5v-4.1h-2.2v4.1H9.4V7.2h1.5v4.1h2.2V7.2h1.5v9.6Z" />
     </svg>
   );
 }
+
+function TsLogo(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
+      <path d="M3 3h18v18H3V3Zm10.7 9.6v-1.4H8v1.4h2.1V19h1.5v-6.4h2.1Zm.6 5.9c.5.3 1.3.5 2.1.5 1.7 0 2.7-.8 2.7-2.1 0-1.1-.6-1.6-1.9-2.1-.8-.3-1.1-.5-1.1-.9 0-.3.3-.6.9-.6.6 0 1.1.2 1.5.5l.4-1.2c-.4-.3-1.1-.5-1.9-.5-1.5 0-2.4.8-2.4 1.9 0 1 .7 1.6 1.8 2 .8.3 1.1.5 1.1 1 0 .4-.3.7-1.1.7-.6 0-1.3-.2-1.7-.5l-.4 1.3Z" />
+    </svg>
+  );
+}
+
+function DbLogo(props) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden {...props}>
+      <ellipse cx="12" cy="5" rx="8" ry="3" />
+      <path d="M4 5v7c0 1.7 3.6 3 8 3s8-1.3 8-3V5" />
+      <path d="M4 12v7c0 1.7 3.6 3 8 3s8-1.3 8-3v-7" />
+    </svg>
+  );
+}
+
 
 function MailIcon(props) {
   return (
@@ -338,13 +360,6 @@ function MailIcon(props) {
   );
 }
 
-function PhoneIcon(props) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden {...props}>
-      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.77.65 2.6a2 2 0 0 1-.45 2.11L8 9a16 16 0 0 0 7 7l.57-.2a2 2 0 0 1 2.11.45c.83.31 1.7.53 2.6.65A2 2 0 0 1 22 16.92z" />
-    </svg>
-  );
-}
 
 // Tech brand mini icons
 function ReactLogo(props) {
@@ -371,28 +386,10 @@ function DjangoLogo(props) {
     </svg>
   );
 }
-function JavaLogo(props) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
-      <path d="M12.1 2.3c2.4 2.2-2.5 3.2-.8 5.6 0 0 1-1.1 2.4-1.5 1.7-.6 2.6-.2 3.6-1.3-2.7-.2-3.7-1.8-5.2-2.8Z" />
-      <path d="M7 17.3c2.7.6 9.4.5 10.3-1.4.8-1.7-2.1-1.9-2.1-1.9 1.6 1.2-5.7 2-8.2 1.4Zm-.5 2.7c3.4 1 12.2.8 13.5-1.6 1.1-2.2-2.9-2.5-2.9-2.5 2.3 1.7-7.5 2.7-10.6 2.1Z" />
-    </svg>
-  );
-}
 function NodeLogo(props) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden {...props}>
       <path d="M12 1.7 3 6.8v10.4l9 5.1 9-5.1V6.8L12 1.7Zm6.2 14.7-6.2 3.5-6.2-3.5V7.6L12 4.2l6.2 3.4v8.8Z" />
-    </svg>
-  );
-}
-function SeoIcon(props) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden {...props}>
-      <circle cx="11" cy="11" r="7" />
-      <path d="m21 21-4.3-4.3" />
-      <path d="M9 11h4" />
-      <path d="M11 9v4" />
     </svg>
   );
 }
