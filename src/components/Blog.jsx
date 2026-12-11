@@ -6,9 +6,9 @@
 */
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import grafanaImg from "../assets/Grafana.png";
-import debuggingImg from "../assets/5stage.png";
-import fvsbImg from "../assets/fvsb.png";
+import grafanaImg from "../assets/Grafana.webp";
+import debuggingImg from "../assets/5stage.webp";
+import fvsbImg from "../assets/fvsb.webp";
 
 export default function Blog() {
   const posts = [
