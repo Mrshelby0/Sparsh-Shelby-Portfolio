@@ -13,3 +13,4 @@ export const LINKS = {
   hackerrank: "https://www.hackerrank.com/profile/sparshsharma1409",
   medium: "https://medium.com/@sparshsharma1409",
 };
+export const PORTRAIT_URL = asset("portrait.webp");
