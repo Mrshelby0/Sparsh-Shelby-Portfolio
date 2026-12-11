@@ -6,11 +6,11 @@
 */
 
 import { useEffect, useRef, useState } from "react";
-import HackerRankImg from "../assets/Certi/HackerRank.png";
-import JavaDSAImg from "../assets/Certi/JavaDSA.png";
-import Neo4jGDSImg from "../assets/Certi/Neo4jGDS.png";
-import Neo4jCPImg from "../assets/Certi/Neo4jCP.png";
-import ReactNativeImg from "../assets/Certi/ReactNative.png";
+import HackerRankImg from "../assets/Certi/HackerRank.webp";
+import JavaDSAImg from "../assets/Certi/JavaDSA.webp";
+import Neo4jGDSImg from "../assets/Certi/Neo4jGDS.webp";
+import Neo4jCPImg from "../assets/Certi/Neo4jCP.webp";
+import ReactNativeImg from "../assets/Certi/ReactNative.webp";
 
 export default function About() {
   const sectionRef = useRef(null);
