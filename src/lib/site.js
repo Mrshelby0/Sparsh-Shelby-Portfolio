@@ -4,7 +4,7 @@ const withSlash = base.endsWith("/") ? base : `${base}/`;
 
 export const asset = (file) => `${withSlash}${file}`;
 export const RESUME_URL = asset("SparshResume.pdf");
-export const PHOTO_URL = asset("avatar.webp");
+export const PHOTO_URL = asset("ME.jpeg");
 
 export const EMAIL = "sparshsharma1409@gmail.com";
 export const LINKS = {
@@ -13,4 +13,4 @@ export const LINKS = {
   hackerrank: "https://www.hackerrank.com/profile/sparshsharma1409",
   medium: "https://medium.com/@sparshsharma1409",
 };
-export const PORTRAIT_URL = asset("portrait.webp");
+export const PORTRAIT_URL = asset("ME.jpeg");
